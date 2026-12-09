@@ -11,7 +11,7 @@ Our team built this interface once and used it for two different course projects
 | Computer Vision | Fresh / rotten classifier tuned with Optuna, our own hand-rated strawberry scores (572 images, 1 to 10), and the freshness score model | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
 | Deep Learning | A baseline EfficientNetB0 classifier, twelve controlled training experiments and a research paper | [fruit-freshness-dl-experiments](https://github.com/IMawaddah/fruit-freshness-dl-experiments) |
 
-The two model files in this repository come from the Computer Vision project.
+The two model files in this repository come from the Computer Vision project's course submission. That repository also has a post-course refined version of the classifier (seeded, class-balanced).
 
 ## Features
 
