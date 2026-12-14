@@ -11,7 +11,7 @@ Our team built this interface once and used it for two different course projects
 | Computer Vision | Fresh / rotten classifier tuned with Optuna, our own hand-rated strawberry scores (572 images, 1 to 10), and the freshness score model | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
 | Deep Learning | A baseline EfficientNetB0 classifier, twelve controlled training experiments and a research paper | [fruit-freshness-dl-experiments](https://github.com/IMawaddah/fruit-freshness-dl-experiments) |
 
-The two model files in this repository come from the Computer Vision project's course submission. That repository also has a post-course refined version of the classifier (seeded, class-balanced).
+The two model files in `models/` come from the Computer Vision project's course submission. That repository also has a post-course refined version of the classifier (seeded, class-balanced).
 
 ## Features
 
@@ -25,8 +25,8 @@ The two model files in this repository come from the Computer Vision project's c
 
 | Component | Model | File | Trained in |
 |---|---|---|---|
-| Fresh / rotten classifier | EfficientNetB0 (Keras / TensorFlow), 96% test accuracy | `best_fruit_model.keras` | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
-| Strawberry freshness score | EfficientNet-B0 regressor (PyTorch), test MAE 0.92 | `best_model-2.pth` | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
+| Fresh / rotten classifier | EfficientNetB0 (Keras / TensorFlow), 96% test accuracy | `models/best_fruit_model.keras` | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
+| Strawberry freshness score | EfficientNet-B0 regressor (PyTorch), test MAE 0.92 | `models/best_model-2.pth` | [fruit-freshness-cv](https://github.com/IMawaddah/fruit-freshness-cv) |
 
 Images are resized to 224 x 224 before prediction. When the classifier says the image is a strawberry, the app also runs the score model.
 
@@ -49,12 +49,28 @@ Open the local URL that Streamlit prints (usually `http://localhost:8501`).
 
 ```
 .
-├── app.py                    # Streamlit application
-├── best_fruit_model.keras    # Fresh / rotten classifier
-├── best_model-2.pth          # Strawberry freshness score model
+├── app.py                      # Streamlit interface (layout and Arabic text)
+├── freshscan/
+│   ├── config.py               # class names, Arabic names, emojis, model paths
+│   ├── classifier.py           # fresh / rotten prediction, Grad-CAM, heatmap overlay
+│   ├── freshness_score.py      # strawberry freshness score model (PyTorch)
+│   └── styles.py               # app theme (CSS)
+├── models/
+│   ├── best_fruit_model.keras  # fresh / rotten classifier
+│   └── best_model-2.pth        # strawberry freshness score model
+├── tests/                      # pytest: config, both models on CPU, app start-up
 ├── requirements.txt
-└── runtime.txt               # Python version for deployment
+└── runtime.txt                 # Python version for deployment
 ```
+
+## Tests
+
+```bash
+pip install pytest
+pytest      # about 15 seconds on a laptop CPU
+```
+
+The tests load both model files, run a prediction, a Grad-CAM map and a freshness score on a synthetic image, and start the app headless. GitHub Actions runs them with the linter on every push.
 
 ## Team
 
